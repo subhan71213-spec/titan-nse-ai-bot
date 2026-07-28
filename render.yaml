@@ -1,0 +1,55 @@
+services:
+  - type: worker
+    name: titan-nse-ai-bot
+    runtime: python
+    plan: starter
+    region: singapore
+    branch: main
+    buildCommand: "pip install --upgrade pip && pip install -r requirements.txt"
+    startCommand: "python -m app.main"
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.4
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: TELEGRAM_ADMIN_IDS
+        sync: false
+      - key: TELEGRAM_USE_WEBHOOK
+        value: "false"
+      - key: TIMEZONE
+        value: "Asia/Kolkata"
+      - key: PRE_MARKET_HOUR
+        value: "8"
+      - key: PRE_MARKET_MINUTE
+        value: "45"
+      - key: OPTION_CHAIN_SYMBOL
+        value: "NIFTY"
+      - key: BHAVCOPY_INDEX_SYMBOL
+        value: "NIFTY"
+      - key: DEFAULT_LOT_SIZE
+        value: "25"
+      - key: MIN_CONFIDENCE_TO_TRADE
+        value: "60"
+      - key: REQUEST_TIMEOUT_SECONDS
+        value: "20"
+      - key: MAX_RETRIES
+        value: "5"
+      - key: RETRY_BACKOFF_BASE_SECONDS
+        value: "1.5"
+      - key: SESSION_REFRESH_MINUTES
+        value: "25"
+      - key: LOG_LEVEL
+        value: "INFO"
+      - key: DATA_DIR
+        value: "/opt/render/project/src/data"
+      - key: DB_PATH
+        value: "/opt/render/project/src/data/titan_nse.db"
+      - key: LOG_DIR
+        value: "/opt/render/project/src/logs"
+    disk:
+      name: titan-nse-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
